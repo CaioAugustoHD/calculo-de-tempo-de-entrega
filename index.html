@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Previsão de tempo de entrega — TensorFlow.js</title>
   <link rel="stylesheet" href="style.css">
-  <!-- TensorFlow.js: biblioteca de redes neurais que roda no navegador -->
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <!-- O TensorFlow.js NÃO é carregado aqui: ele roda dentro do Web Worker
+       (src/trainingWorker.js), para o treino não travar a página. -->
   <!-- tfjs-vis: gráficos prontos para acompanhar o treino -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
 </head>
@@ -99,8 +99,26 @@
       </div>
       <p id="predictWarning" class="warning"></p>
     </section>
+
+    <!-- 5) Curva -->
+    <section>
+      <h2>5. Como cada modelo enxerga a distância</h2>
+      <p id="curveInfo" class="muted">Treine pelo menos um modelo para ver as curvas.</p>
+      <div class="cols">
+        <div>
+          <h3>Regressão — minutos previstos</h3>
+          <div id="curveChartReg"></div>
+        </div>
+        <div>
+          <h3>Classificação — faixa prevista</h3>
+          <div id="curveChartCls"></div>
+        </div>
+      </div>
+      <h3>Valores em algumas distâncias</h3>
+      <div id="curveTable" class="table-wrap"></div>
+    </section>
   </main>
 
-  <script src="app.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>

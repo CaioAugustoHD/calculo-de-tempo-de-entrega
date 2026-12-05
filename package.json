@@ -1,0 +1,13 @@
+{
+  "name": "calculo-de-tempo-de-entrega",
+  "version": "1.0.0",
+  "description": "Previsão de tempo de entrega com TensorFlow.js: regressão × classificação, treinadas num Web Worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "browser-sync start --server --files \"index.html, style.css, src/**/*.js\" --port 3000 --no-notify"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}

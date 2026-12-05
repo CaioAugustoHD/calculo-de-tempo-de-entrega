@@ -53,7 +53,7 @@ button.secondary:disabled { color: #a8a29e; border-color: #d6d3d1; background: #
 .cols > div { min-width: 0; }
 @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
 
-#lossChartReg, #lossChartCls { margin-top: 12px; }
+#lossChartReg, #lossChartCls, #curveChartReg, #curveChartCls { margin-top: 12px; }
 
 /* Matriz de confusão */
 table.cm td, table.cm th { text-align: center; }
@@ -80,3 +80,23 @@ input[type="number"], select { padding: 6px 8px; border: 1px solid #d6d3d1; bord
 .result { font-size: 1.3rem; font-weight: 600; margin-bottom: 0; }
 .warning { color: #b45309; }
 .big { font-size: 1.4rem; font-weight: 600; color: #1c1917; }
+
+/* Curva de previsão (SVG próprio) */
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: #57534e; margin-bottom: 4px; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.legend-item .legend-swatch { margin-right: 0; }
+.chart-wrap { position: relative; }
+.chart-wrap svg { display: block; }
+.chart-grid { stroke: #e7e7e7; stroke-width: 1; }
+.chart-axis { stroke: #c2c2c2; stroke-width: 1; }
+.chart-tick { font-size: 11px; fill: #78716c; }
+.chart-label { font-size: 12px; fill: #57534e; }
+.chart-crosshair { stroke: #a8a29e; stroke-width: 1; }
+.chart-hit { cursor: crosshair; }
+.chart-tooltip {
+  position: absolute; pointer-events: none; background: #fff; border: 1px solid #e7e5e4;
+  border-radius: 6px; padding: 6px 8px; font-size: 0.8rem; color: #1c1917;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); white-space: nowrap;
+}
+#curveTable td, #curveTable th { white-space: nowrap; }
