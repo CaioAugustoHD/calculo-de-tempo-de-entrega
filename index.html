@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previsão de tempo de entrega — TensorFlow.js</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- TensorFlow.js: biblioteca de redes neurais que roda no navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <!-- tfjs-vis: gráficos prontos para acompanhar o treino -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js"></script>
+</head>
+<body>
+  <main>
+    <h1>🍕 Previsão de tempo de entrega</h1>
+    <p class="subtitle">Duas redes neurais que aprendem só com o histórico de pedidos:
+      uma prevê os minutos (regressão), outra a faixa de entrega (classificação).</p>
+
+    <!-- 1) Carregar CSV -->
+    <section>
+      <h2>1. Carregar dados</h2>
+      <input type="file" id="csvInput" accept=".csv">
+      <p id="dataInfo" class="muted">Nenhum arquivo carregado.</p>
+      <div id="previewTable" class="table-wrap"></div>
+    </section>
+
+    <!-- 2) Treino -->
+    <section>
+      <h2>2. Treinar</h2>
+      <p class="muted">
+        Os dois modelos usam a mesma divisão treino/validação.
+        <button id="resplitBtn" class="secondary" disabled>Novo sorteio</button>
+      </p>
+      <p id="splitInfo" class="muted"></p>
+      <div class="cols">
+        <div>
+          <h3>Regressão (minutos)</h3>
+          <button id="trainRegBtn" disabled>Treinar regressão</button>
+          <p id="statusReg" class="muted"></p>
+          <div id="lossChartReg"></div>
+        </div>
+        <div>
+          <h3>Classificação (faixa)</h3>
+          <button id="trainClsBtn" disabled>Treinar classificação</button>
+          <p id="statusCls" class="muted"></p>
+          <div id="lossChartCls"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Resultado -->
+    <section>
+      <h2>3. Comparação na validação</h2>
+      <p id="comparisonInfo" class="muted">Treine pelo menos um modelo para ver os resultados.</p>
+      <div class="cols">
+        <div id="summaryReg"></div>
+        <div id="summaryCls"></div>
+      </div>
+      <h3>Accuracy por faixa</h3>
+      <div id="perBandTable" class="table-wrap"></div>
+      <div class="cols">
+        <div id="cmReg"></div>
+        <div id="cmCls"></div>
+      </div>
+      <h3>Exemplos da validação</h3>
+      <div id="examplesTable" class="table-wrap"></div>
+    </section>
+
+    <!-- 4) Simulação -->
+    <section>
+      <h2>4. Simular pedido</h2>
+      <form id="predictForm">
+        <label>Sabores
+          <select id="inFlavors">
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </label>
+        <label>Distância (km)
+          <input type="number" id="inDistance" step="0.1" min="0" value="3">
+        </label>
+        <label>Clima
+          <select id="inWeather">
+            <option value="noite_limpa">noite_limpa</option>
+            <option value="chuva">chuva</option>
+          </select>
+        </label>
+        <button type="submit" id="predictBtn" disabled>Prever</button>
+      </form>
+      <div class="cols predict-cols">
+        <div>
+          <h3>Regressão — tempo previsto</h3>
+          <div id="predictResultReg"></div>
+        </div>
+        <div>
+          <h3>Classificação — probabilidade por faixa</h3>
+          <div id="predictResultCls"></div>
+        </div>
+      </div>
+      <p id="predictWarning" class="warning"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
